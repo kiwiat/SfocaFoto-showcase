@@ -1,0 +1,91 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:c="using:SfocaFoto.App.Controls"
+        x:Class="SfocaFoto.App.Views.MainWindow"
+        Title="Sfoca Foto"
+        Icon="avares://SfocaFoto/Assets/sfoca-foto.png"
+        Width="1200" Height="800" MinWidth="760" MinHeight="520">
+
+  <Grid ColumnDefinitions="*,300" Margin="12">
+    <!-- Foto -->
+    <Border Grid.Column="0" Classes="stage" Margin="0,0,12,0" x:Name="Stage" DragDrop.AllowDrop="True">
+      <Panel>
+        <c:PhotoView x:Name="Photo" />
+        <TextBlock x:Name="EmptyText" HorizontalAlignment="Center" VerticalAlignment="Center"
+                   TextAlignment="Center" FontSize="16" Classes="hint"
+                   Text="Apri una foto per iniziare&#10;&#10;pulsante «Apri foto…», Ctrl+O,&#10;oppure trascina qui un'immagine" />
+      </Panel>
+    </Border>
+
+    <!-- Comandi -->
+    <Border Grid.Column="1" Classes="card">
+      <DockPanel LastChildFill="True">
+        <StackPanel DockPanel.Dock="Bottom" Spacing="8" Margin="0,12,0,0">
+          <Button x:Name="CompareButton" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                  Content="Tieni premuto: originale" IsEnabled="False" />
+          <Button x:Name="SaveButton" Classes="accent" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                  Padding="0,10" FontWeight="SemiBold" Content="Salva foto…" IsEnabled="False" Click="OnSave" />
+          <TextBlock x:Name="StatusText" Classes="hint" />
+        </StackPanel>
+
+        <ScrollViewer>
+          <StackPanel Spacing="16" x:Name="Tools" Margin="0,0,14,0">
+            <Button HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                    Padding="0,8" Content="Apri foto…" Click="OnOpen" />
+
+            <!-- Strumento principale: il pennello che sfoca -->
+            <StackPanel Spacing="8">
+              <ToggleButton x:Name="BrushToggle" Classes="brush" HorizontalAlignment="Stretch"
+                            HorizontalContentAlignment="Center" Padding="0,12" FontWeight="SemiBold" FontSize="15"
+                            Content="Attiva sfocatura" IsEnabled="False" IsCheckedChanged="OnBrushToggled" />
+              <TextBlock Classes="hint"
+                         Text="Con la sfocatura attiva, tieni premuto il tasto sinistro e passa sulla foto. Rotellina del mouse: cambia la grandezza del cerchio." />
+            </StackPanel>
+
+            <StackPanel>
+              <TextBlock x:Name="SizeLabel" Classes="field" Text="Grandezza cerchio: 30" />
+              <Slider x:Name="SizeSlider" Minimum="2" Maximum="100" Value="30" ValueChanged="OnSizeChanged" />
+            </StackPanel>
+
+            <StackPanel>
+              <TextBlock x:Name="StrengthLabel" Classes="field" Text="Intensità sfocatura: 35" />
+              <Slider x:Name="StrengthSlider" Minimum="3" Maximum="100" Value="35" ValueChanged="OnStrengthChanged" />
+            </StackPanel>
+
+            <StackPanel Spacing="4">
+              <TextBlock Classes="section" Text="Pennello" />
+              <RadioButton x:Name="ToolPaint" GroupName="tool" IsChecked="True" Content="Sfoca" />
+              <RadioButton x:Name="ToolErase" GroupName="tool" Content="Gomma (toglie la sfocatura)" />
+            </StackPanel>
+
+            <StackPanel Spacing="4">
+              <TextBlock Classes="section" Text="Effetto" />
+              <RadioButton x:Name="FxBlur" GroupName="fx" IsChecked="True" Content="Sfocatura" IsCheckedChanged="OnEffectChanged" />
+              <RadioButton x:Name="FxPixel" GroupName="fx" Content="Pixel (mosaico)" IsCheckedChanged="OnEffectChanged" />
+            </StackPanel>
+
+            <Grid ColumnDefinitions="*,8,*">
+              <Button x:Name="UndoButton" Grid.Column="0" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                      Content="Annulla" IsEnabled="False" Click="OnUndo" />
+              <Button x:Name="ClearButton" Grid.Column="2" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                      Content="Togli tutto" IsEnabled="False" Click="OnClear" />
+            </Grid>
+
+            <StackPanel Spacing="4">
+              <TextBlock Classes="section" Text="Altro" />
+              <CheckBox x:Name="WholeCheck" IsCheckedChanged="OnWholeChanged">
+                <TextBlock TextWrapping="Wrap" Text="Sfoca tutta la foto" />
+              </CheckBox>
+              <CheckBox x:Name="InvertCheck" IsCheckedChanged="OnInvertChanged">
+                <TextBlock TextWrapping="Wrap" Text="Inverti: sfoca tutto tranne dove hai passato il pennello" />
+              </CheckBox>
+            </StackPanel>
+
+            <TextBlock Classes="hint"
+                       Text="Scorciatoie: B attiva/disattiva, [ e ] grandezza, Ctrl+Z annulla, Ctrl+O apri, Ctrl+S salva." />
+          </StackPanel>
+        </ScrollViewer>
+      </DockPanel>
+    </Border>
+  </Grid>
+</Window>

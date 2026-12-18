@@ -1,0 +1,86 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="SfocaFoto.App.App"
+             Name="Sfoca Foto"
+             RequestedThemeVariant="Default">
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="AppCardBrush" Color="#F6F6F7" />
+          <SolidColorBrush x:Key="AppStageBrush" Color="#DCE1E5" />
+          <SolidColorBrush x:Key="AppCardBorderBrush" Color="#DEDEE2" />
+          <SolidColorBrush x:Key="AppMutedBrush" Color="#62626B" />
+          <SolidColorBrush x:Key="AppErrorBrush" Color="#B3261E" />
+          <SolidColorBrush x:Key="AppWarningBrush" Color="#8A5A00" />
+          <SolidColorBrush x:Key="AppSuccessBrush" Color="#1B7A3D" />
+          <SolidColorBrush x:Key="AppCodeBrush" Color="#ECECEF" />
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+          <SolidColorBrush x:Key="AppCardBrush" Color="#26262B" />
+          <SolidColorBrush x:Key="AppStageBrush" Color="#141417" />
+          <SolidColorBrush x:Key="AppCardBorderBrush" Color="#3A3A41" />
+          <SolidColorBrush x:Key="AppMutedBrush" Color="#A9A9B3" />
+          <SolidColorBrush x:Key="AppErrorBrush" Color="#FF8A80" />
+          <SolidColorBrush x:Key="AppWarningBrush" Color="#F2C14E" />
+          <SolidColorBrush x:Key="AppSuccessBrush" Color="#6FD08C" />
+          <SolidColorBrush x:Key="AppCodeBrush" Color="#1B1B1F" />
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+    </ResourceDictionary>
+  </Application.Resources>
+
+  <Application.Styles>
+    <FluentTheme />
+
+    <Style Selector="Border.card">
+      <Setter Property="Background" Value="{DynamicResource AppCardBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource AppCardBorderBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Padding" Value="14" />
+    </Style>
+    <Style Selector="TextBlock.section">
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Margin" Value="0,0,0,4" />
+    </Style>
+    <Style Selector="TextBlock.field">
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="Foreground" Value="{DynamicResource AppMutedBrush}" />
+      <Setter Property="Margin" Value="0,0,0,3" />
+    </Style>
+    <Style Selector="TextBlock.hint">
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="Foreground" Value="{DynamicResource AppMutedBrush}" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style Selector="SelectableTextBlock.status">
+      <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style Selector="SelectableTextBlock.error">
+      <Setter Property="Foreground" Value="{DynamicResource AppErrorBrush}" />
+    </Style>
+    <Style Selector="SelectableTextBlock.warning">
+      <Setter Property="Foreground" Value="{DynamicResource AppWarningBrush}" />
+    </Style>
+    <Style Selector="SelectableTextBlock.success">
+      <Setter Property="Foreground" Value="{DynamicResource AppSuccessBrush}" />
+    </Style>
+    <Style Selector="TextBlock.error">
+      <Setter Property="Foreground" Value="{DynamicResource AppErrorBrush}" />
+    </Style>
+    <Style Selector="TextBox.code">
+      <Setter Property="FontFamily" Value="Menlo, DejaVu Sans Mono, monospace" />
+      <Setter Property="FontSize" Value="12" />
+      <Setter Property="Background" Value="{DynamicResource AppCodeBrush}" />
+    </Style>
+    <Style Selector="Border.stage">
+      <Setter Property="Background" Value="{DynamicResource AppStageBrush}" />
+      <Setter Property="CornerRadius" Value="8" />
+    </Style>
+    <Style Selector="ToggleButton.brush:checked /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource SystemAccentColor}" />
+      <Setter Property="Foreground" Value="White" />
+    </Style>
+  </Application.Styles>
+</Application>
